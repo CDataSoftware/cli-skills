@@ -59,7 +59,7 @@ If `cdatacli --version` is missing, install:
 
 | Goal | Command |
 |---|---|
-| Accept EULA (required first run) | `license [-y]` |
+| Accept EULA (required before other commands; ask the user first) | `license -y` |
 | List installed drivers | `drivers list` |
 | Search remote driver catalog | `drivers search [--driver <name-or-artifact-id>]` |
 | Download driver jar | `drivers download --artifact-id <id> [--output <dir>]` |
@@ -144,13 +144,13 @@ If that fails (command not found), install it and then re-check `cdatacli --vers
 
 The CLI requires Java 17+.
 
-**First-run EULA:** On first use the CLI requires accepting the CData End User License Agreement — until then, commands exit with a license-agreement error. If you hit that message, run once:
+**Accept the EULA next, before any other command.** The CLI won't run other commands (`drivers search`, `drivers download` and the rest exit with a license-agreement error) until the CData End User License Agreement is accepted. Right after install, or the first time you use the CLI on a machine, show the user the agreement at [https://www.cdata.com/company/legal/eula/](https://www.cdata.com/company/legal/eula/) and ask them to accept it. Accepting legal terms is the user's decision, so don't run this until they say yes. Then run once:
 
 ```bash
 cdatacli license -y
 ```
 
-This accepts the EULA at [https://www.cdata.com/company/legal/eula/](https://www.cdata.com/company/legal/eula/); acceptance is stored per-machine, so there's no re-prompt on later commands.
+Acceptance is stored per machine, so there's no re-prompt on later commands. If a command fails with the license-agreement error, this is the step that was skipped.
 
 ---
 

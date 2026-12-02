@@ -54,14 +54,25 @@ can point at the same cached token file and skip re-authenticating (see **Connec
 
 ---
 
-## Step 1: Get the Connector Wheel
+## Step 1: Install the Connector
 
-CData Python Connectors are published at **`https://maven.cdata.com/python/`** as a
-browseable index (plain HTTP — no API, no auth).
+CData Python Connectors are published as a pip index at **`https://maven.cdata.com/p/python/`**
+(plain HTTP, no auth). Install the connector into the interpreter the app will run; pip
+picks the right wheel for the OS and architecture. A virtualenv is **recommended** (it keeps
+the install project-local and the license-tool path predictable) but **not required**:
 
-1. Find the artifact: `cdata-<source>-connector` (e.g. `cdata-salesforce-connector`).
-2. Open the newest version folder (e.g. `26.0.9655`).
-3. Pick the wheel matching the target OS/arch:
+```bash
+python -m venv .venv    # optional; activate it first
+python -m pip install --index-url https://maven.cdata.com/p/python/ cdata-<source>-connector
+```
+
+For example, `cdata-salesforce-connector` (import as `cdata.salesforce`). The wheels are
+tagged `cp310-abi3`, so they need **Python 3.10+**. In `requirements.txt`, put
+`--index-url https://maven.cdata.com/p/python/` on its own line above the package.
+
+**If pip can't reach the index**, download the wheel by hand from the same repository
+(`https://maven.cdata.com/p/python/cdata-<source>-connector/<ver>/`), picking the file for
+your platform:
 
 | Platform | Wheel suffix |
 |---|---|
@@ -69,27 +80,16 @@ browseable index (plain HTTP — no API, no auth).
 | Linux x64 | `...-linux_x86_64.whl` |
 | macOS Apple Silicon | `...-macosx_<ver>_arm64.whl` |
 
-The `cp310-abi3` tag means **Python 3.10+** with the stable ABI — one wheel covers all
-Python ≥ 3.10.
-
-Download it (validate the file — the server occasionally drops a connection mid-transfer):
-
 ```bash
-# bash
-curl -fSL --retry 3 --retry-all-errors -o cdata_<source>_connector-<ver>-cp310-abi3-win_amd64.whl \
-  "https://maven.cdata.com/p/python/cdata-<source>-connector/<ver>/cdata_<source>_connector-<ver>-cp310-abi3-win_amd64.whl"
+curl -fSL --retry 3 --retry-all-errors -O \
+  "https://maven.cdata.com/p/python/cdata-<source>-connector/<ver>/<wheel-file>"
+python -m pip install <wheel-file>
 ```
 
-```powershell
-# PowerShell — curl.exe is more robust here than Invoke-WebRequest
-curl.exe -fSL --retry 3 --retry-all-errors -o "cdata_<source>_connector-<ver>-cp310-abi3-win_amd64.whl" `
-  "https://maven.cdata.com/p/python/cdata-<source>-connector/<ver>/cdata_<source>_connector-<ver>-cp310-abi3-win_amd64.whl"
-```
-
-A `.whl` is a zip; if it won't open as an archive it truncated — re-download.
+A `.whl` is a zip; if it won't open as an archive it truncated, so re-download.
 
 **Already installed locally?** If the connector was installed via a CData product bundle
-you can use that wheel instead of downloading — look under the extraction path:
+you can use that wheel instead of downloading. Look under the extraction path:
 
 ```
 <install-path>\CData.Python.<Source>\win\Python<ver>\64\cdata_<source>_connector-...whl   # Windows
@@ -98,22 +98,9 @@ you can use that wheel instead of downloading — look under the extraction path
 
 ---
 
-## Step 2: Install the Connector
+## Step 2: Verify the Install
 
-Install the wheel into the interpreter the app will run:
-
-```bash
-python -m pip install cdata_<source>_connector-<ver>-cp310-abi3-win_amd64.whl
-```
-
-A virtualenv is **recommended** (keeps the install project-local and the license-tool path
-predictable) but **not required** — a global install works the same:
-
-```bash
-python -m venv .venv    # optional; activate, then pip install into it
-```
-
-Verify the module imports:
+Check that the module imports:
 
 ```bash
 python -c "import cdata.<source> as m; print('paramstyle:', m.paramstyle, '| apilevel:', m.apilevel)"
@@ -178,7 +165,7 @@ app refreshes silently with no browser flow:
 
 ```python
 # Embedded-OAuth source (e.g. Salesforce) — cached token is sufficient:
-cs = ("AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;"
+cs = ("AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;"
       r"OAuthSettingsLocation=C:\...\CData\Salesforce Data Provider\OAuthSettings-xxx.txt")
 ```
 ---
@@ -190,8 +177,8 @@ Framework-agnostic (wrap in Flask/FastAPI/Tkinter/etc. as needed):
 ```python
 import cdata.salesforce as sf
 
-CS = ("AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;"
-      r"OAuthSettingsLocation=C:\...\OAuthSettings-sbx.txt")
+CS = ("AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;"
+      r"OAuthSettingsLocation=C:\...\OAuthSettings-xxx.txt")
 
 def get_conn():
     return sf.connect(CS)
@@ -236,7 +223,7 @@ The wheel also installs SQLAlchemy dialects, so ORM/engine code works too:
 ```python
 from sqlalchemy import create_engine, text
 # URL form: <source>:///?<connection-string-properties>
-engine = create_engine("salesforce:///?AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true")
+engine = create_engine("salesforce:///?AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH")
 with engine.connect() as c:
     print(c.execute(text("SELECT COUNT(*) FROM Account")).scalar())
 ```

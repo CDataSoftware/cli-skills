@@ -139,8 +139,8 @@ JDBC objects are `AutoCloseable`, so use try-with-resources:
 ```java
 import java.sql.*;
 
-String url = "jdbc:salesforce:AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;"
-           + "OAuthSettingsLocation=C:\\...\\OAuthSettings-sbx.txt";
+String url = "jdbc:salesforce:AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;"
+           + "OAuthSettingsLocation=C:\\...\\OAuthSettings-xxx.txt";
 
 try (Connection conn = DriverManager.getConnection(url);
      PreparedStatement ps = conn.prepareStatement(
@@ -177,8 +177,8 @@ import java.util.*;
 
 public class Accounts {
     private static final String URL =
-        "jdbc:salesforce:AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;"
-      + "OAuthSettingsLocation=C:\\...\\OAuthSettings-sbx.txt";
+        "jdbc:salesforce:AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;"
+      + "OAuthSettingsLocation=C:\\...\\OAuthSettings-xxx.txt";
 
     static List<String> list(String search, int limit) throws SQLException {
         String sql = "SELECT Id, Name FROM Account"
