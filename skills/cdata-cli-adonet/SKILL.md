@@ -1,6 +1,6 @@
 ---
 name: cdata-cli-adonet
-description: "Use when writing C# / .NET application code (also VB.NET, F#) that connects to a data source through a CData driver — after the connection and SQL have been validated with the cdata-cli discovery skill. Covers mapping the language to the CData ADO.NET Data Provider edition, adding the provider from NuGet (CData.<Source>), activating its license, and connecting via the ADO.NET classes (<Source>Connection / <Source>Command). This is the .NET build-phase companion to cdata-cli; invoke it whenever the target application runs on .NET."
+description: "Use when writing a C#, ASP.NET, VB.NET or F# application, service or function that reads or writes data in Salesforce, NetSuite, HubSpot, QuickBooks Online, Dynamics 365, Jira, SharePoint or another SaaS app or database (for example: an ASP.NET API that returns Salesforce accounts, a worker that syncs QuickBooks invoices to SQL Server). Uses the CData ADO.NET Provider for that source, so the code runs standard SQL through ADO.NET instead of a hand-written REST client. Covers adding the provider from NuGet (CData.<Source>), activating its license, and connecting via <Source>Connection / <Source>Command. The .NET companion to cdata-cli."
 license: MIT
 metadata:
   author: CData Software
