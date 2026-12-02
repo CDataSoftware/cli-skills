@@ -1,6 +1,6 @@
 ---
 name: cdata-cli
-description: "Use when the user wants to connect to, query, or explore a data source through a CData driver via the command line. This includes: creating or testing a connection to an enterprise system (Salesforce, NetSuite, Snowflake, SQL Server, Jira, etc.); running SQL queries against connected data; exploring schema (listing tables, columns, or stored procedures); executing source-specific stored procedures; and downloading, installing, or activating CData drivers. Acts as the prerequisite foundation for all driver-level cdata- skills (cdata-salesforce, cdata-airtable, etc.) that add source-specific guidance."
+description: "Use when a task needs live data from a SaaS app, ERP, CRM or database such as Salesforce, NetSuite, HubSpot, QuickBooks Online, Jira, ServiceNow, Snowflake or SQL Server: connecting to it, answering a question from it in the terminal, exploring its tables and columns, testing a SQL query before writing app code, exporting records, or running a source-specific stored procedure. Runs through the CData CLI (cdatacli) and its JDBC drivers, including downloading, installing and activating a driver. Start here before writing app code against one of these systems; the build skills (cdata-cli-python, cdata-cli-java, cdata-cli-adonet, cdata-cli-odbc) and the source-specific skills that `cdatacli drivers skill <Driver>` generates (such as cdata-salesforce) build on it."
 license: MIT
 metadata:
   author: CData Software

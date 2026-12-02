@@ -1,6 +1,6 @@
 ---
 name: cdata-cli-odbc
-description: "Use when writing application code in Node.js / JavaScript / TypeScript — or any non-JVM language (Go, PHP, Ruby, Rust, C/C++) — that connects to a data source through a CData driver, after the connection and SQL have been validated with the cdata-cli discovery skill. Covers the CData ODBC Driver edition: confirming the system-installed driver, configuring a DSN or a DSN-less connection string, and connecting via the language's ODBC bindings (e.g. the Node `odbc` package). This is the cross-language build-phase companion to cdata-cli — the fallback for any environment that speaks ODBC."
+description: "Use when writing Node.js, JavaScript, TypeScript, Go, PHP, Ruby, Rust or C/C++ code that reads or writes data in Salesforce, NetSuite, HubSpot, QuickBooks Online, Jira or another SaaS app or database (for example: a Node.js API that lists HubSpot deals, a Go job that exports Jira issues). Uses the CData ODBC Driver for that source, so the code runs standard SQL through ODBC instead of a hand-written REST client. Covers confirming the system-installed driver, configuring a DSN or DSN-less connection string, and connecting via the language's ODBC bindings (e.g. the Node odbc package). The cross-language companion to cdata-cli for any environment that speaks ODBC."
 license: MIT
 metadata:
   author: CData Software
