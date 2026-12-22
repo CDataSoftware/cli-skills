@@ -1,6 +1,6 @@
 ---
 name: cdata-cli-java
-description: "Use when writing Java (or other JVM language — Kotlin, Scala) application code that connects to a data source through a CData driver, after the connection and SQL have been validated with the cdata-cli discovery skill. Covers the CData JDBC Driver edition: reusing the same jar cdata-cli already downloaded and activated, putting it on the classpath (or adding it as a Maven/Gradle dependency), and connecting via JDBC (DriverManager, the jdbc:<source>: URL, PreparedStatement). This is the JVM build-phase companion to cdata-cli."
+description: "Use when writing a Java, Kotlin, Scala or Spring application, service or batch job that reads or writes data in Salesforce, NetSuite, HubSpot, QuickBooks Online, Jira, SAP, ServiceNow, Workday or another SaaS app or database (for example: a Spring service that lists open opportunities, a nightly job that copies NetSuite orders into a warehouse). Uses the CData JDBC Driver for that source, so the code runs standard SQL through JDBC instead of a hand-written REST client. Covers reusing the jar the cdata-cli skill downloaded and activated, putting it on the classpath or adding it as a Maven/Gradle dependency, and connecting via JDBC (DriverManager, the jdbc:<source>: URL, PreparedStatement). The JVM companion to cdata-cli."
 license: MIT
 metadata:
   author: CData Software

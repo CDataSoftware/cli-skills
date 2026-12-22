@@ -1,6 +1,6 @@
 ---
 name: cdata-cli-python
-description: "Use when writing Python application code that connects to a data source through a CData driver — after the connection and SQL have been validated with the cdata-cli discovery skill. Covers mapping the language to the CData Python Connector edition, downloading the connector wheel from CData's Python repository, activating its license, and connecting via DB-API 2.0 (cdata.<source>.connect). This is the Python build-phase companion to cdata-cli; invoke it whenever the target application language is Python (Salesforce, Snowflake, Jira, Gmail, etc.)."
+description: "Use when writing a Python script, notebook, service or ETL job that reads or writes data in a SaaS app, ERP, CRM or database such as Salesforce, NetSuite, HubSpot, QuickBooks Online, Jira, ServiceNow, Workday, Snowflake or SQL Server (for example: pull the latest Salesforce opportunities, sync NetSuite invoices to Postgres, load Jira issues into a DataFrame). Uses the CData Python Connector for that source, so the code queries the system with standard SQL through DB-API 2.0 instead of a hand-written REST client. Covers installing the connector from CData's Python repository, activating its license, and connecting (cdata.<source>.connect). Pairs with the cdata-cli skill, which tests the connection and SQL first."
 license: MIT
 metadata:
   author: CData Software
