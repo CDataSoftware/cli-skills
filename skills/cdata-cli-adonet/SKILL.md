@@ -189,7 +189,7 @@ not hard-coded. For **OAuth** sources, point `OAuthSettingsLocation` at the toke
 discovery connection already populated so the app refreshes silently, no browser flow:
 
 ```text
-AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;OAuthSettingsLocation=C:\...\OAuthSettings-xxx.txt
+AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;OAuthSettingsLocation=C:\...\OAuthSettings-xxx.txt
 ```
 
 Sources with **no embedded OAuth app** require the user's own `OAuthClientId`/
@@ -207,7 +207,7 @@ using System.Data;
 using System.Data.CData.Salesforce;
 
 const string CS =
-    @"AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;UseSandbox=true;OAuthSettingsLocation=C:\...\OAuthSettings-sbx.txt";
+    @"AuthScheme=OAuth;InitiateOAuth=GETANDREFRESH;OAuthSettingsLocation=C:\...\OAuthSettings-xxx.txt";
 
 static IEnumerable<(string Id, string Name)> ListAccounts(string? search, int limit = 50)
 {
